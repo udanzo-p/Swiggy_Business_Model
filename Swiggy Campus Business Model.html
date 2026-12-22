@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiggy Campus Business Model</title>
+<meta name="claude:search" content="Interactive business model v2 for the Swiggy Campus case study: nine campus archetypes, nine pillars mapped to the prototype, five-year P&L from FY28 to FY32 growing with the food delivery industry CAGR, per-order economics, a fit check against the prototype and research, revalidation against Swiggy's results, pilot gates and judge questions. Sliders and scenario presets; field-notebook styling with monospace figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Same field-notebook system as the Campus Ecosystem Explorer: sticky tabs, one view at a time, monospace figures, an evidence tag on every input. */
+:root{
+  --bg:#eef1ee; --surface:#fbfcfb; --surface2:#f2f5f2; --ink:#14201c; --ink2:#44524d; --muted:#6c7a75; --line:#d3dbd6;
+  --accent:#d9480f; --accent-soft:#fff1e8; --accent-ink:#ffffff;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --neg:#c0392b; --good:#00730f;
+  --t-src:#0b5d7a; --t-der:#5b4bb7; --t-asm:#8a5a00; --t-hyp:#a13030; --t-dec:#00730f;
+  --font-d:"Archivo","Segoe UI",system-ui,sans-serif; --font-b:"Public Sans","Segoe UI",system-ui,sans-serif; --font-m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1513; --surface:#151e1b; --surface2:#1b2622; --ink:#e6eeea; --ink2:#b3c1bb; --muted:#8a9892; --line:#2a3732;
+  --accent:#ff8a4c; --accent-soft:#2b1c12; --accent-ink:#1b0d04;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --neg:#ef7a6c; --good:#0aac23;
+  --t-src:#7cc8e8; --t-der:#a99cf2; --t-asm:#e0a23d; --t-hyp:#ef8a8a; --t-dec:#5fd27a; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.55;padding:0 16px 64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px}
+.bar-in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--font-d);font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+.brand small{font-weight:600;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.tabs a{font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.tabs a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto}
+.view{padding-top:26px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--font-d);margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.12;font-weight:800}
+h2{font-size:21px;font-weight:700}
+h3{font-size:15px;font-weight:700}
+p{margin:0}
+.eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{color:var(--ink2);max-width:78ch;margin-top:8px}
+.num{font-family:var(--font-m);font-variant-numeric:tabular-nums}
+.deck{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;font-size:14px}
+.deck b{font-family:var(--font-d)}
+.grid{display:grid;gap:14px}
+.grid>*,.view>*{min-width:0}
+td.w{white-space:normal;text-align:right}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} .g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.g3,.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .v{font-family:var(--font-m);font-size:28px;font-weight:500;line-height:1.1;margin-top:6px}
+.kpi .v small{font-size:14px;color:var(--muted);margin-left:3px}
+.kpi .l{color:var(--ink2);font-size:13px;margin-top:6px}
+.kpi.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kpi.dark .l,.kpi.dark .eyebrow,.kpi.dark small{color:var(--bg);opacity:.8}
+.note{color:var(--muted);font-size:13px}
+.note.warn{color:var(--t-asm)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:999px;border:1px solid currentColor;margin:0 2px;vertical-align:1px;letter-spacing:.02em;white-space:nowrap}
+.tag.src{color:var(--t-src)} .tag.der{color:var(--t-der)} .tag.asm{color:var(--t-asm)} .tag.hyp{color:var(--t-hyp)} .tag.dec{color:var(--t-dec)}
+sup.s a{font-family:var(--font-m);font-size:10px;color:var(--t-src);text-decoration:none;margin-left:1px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-family:var(--font-m);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+tr.sub td{background:var(--surface2)}
+.neg{color:var(--neg)} .pos{color:var(--good)}
+/* levers */
+.levers{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 22px}
+.lv{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;padding:6px 0}
+.lv label{font-size:13px;color:var(--ink2)}
+.lv output{font-family:var(--font-m);font-size:13px;text-align:right}
+.lv input{grid-column:1/-1;width:100%;accent-color:var(--accent);margin:4px 0 0}
+.lv small{grid-column:1/-1;color:var(--muted);font-size:11.5px;line-height:1.35}
+.grp{font-family:var(--font-d);font-weight:700;font-size:13px;margin:14px 0 2px;grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+.grp:first-child{border-top:0;margin-top:0;padding-top:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{font:600 13px var(--font-b);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.presets button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+/* waterfall */
+.wf{display:grid;gap:5px}
+.wf .r{display:grid;grid-template-columns:minmax(130px,1.2fr) 2fr 64px;gap:10px;align-items:center;font-size:13px}
+.wf .trk{position:relative;height:16px;background:var(--surface2);border-radius:4px}
+.wf .trk i{position:absolute;top:2px;bottom:2px;border-radius:3px}
+.wf .trk b{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.5}
+.wf .v{font-family:var(--font-m);text-align:right}
+.wf .r.end{font-weight:700}
+/* engines */
+.eng h3{display:flex;gap:8px;align-items:center}
+.eng h3 i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.flow{display:grid;grid-template-columns:1fr 40px 1.2fr 40px 1fr;align-items:center;gap:6px}
+.flow .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.flow .box b{font-family:var(--font-d);display:block;font-size:14px;margin-bottom:2px}
+.flow .box.mid{border-color:var(--accent);background:var(--accent-soft)}
+.flow .ar{text-align:center;color:var(--muted);font-size:12px;line-height:1.2}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow .ar{transform:none}}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font-b);fill:var(--ink2);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.tl{grid-template-columns:1fr 1fr}}
+.tl .st{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.tl .st .when{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.tl .st b{display:block;font-family:var(--font-d);font-size:14px;margin:2px 0 4px}
+.tl .st.now{border-color:var(--accent)}
+.qa details{border-bottom:1px solid var(--line);padding:10px 0}
+.qa summary{cursor:pointer;font-weight:600}
+.qa details p{margin-top:6px;color:var(--ink2)}
+.qa .fu{font-size:13px;color:var(--muted);margin-top:6px}
+ul.tight{margin:6px 0 0;padding-left:18px} ul.tight li{margin:3px 0}
+.src-list li{font-size:13px;margin:4px 0}
+.src-list a{color:var(--t-src)}
+.foot{color:var(--muted);font-size:12.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.pill.ok{color:var(--good);border-color:var(--good)} .pill.no{color:var(--neg);border-color:var(--neg)}
+
+.presets{margin:2px 0}
+.presets button{white-space:nowrap}
+.tag.dec{color:var(--t-dec)}
+.tw td:first-child{min-width:170px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="brand"><i></i>Swiggy Campus <small>Business Model v2</small></div>
+  <nav class="tabs" aria-label="Sections">
+    <a data-tab="answer" href="#answer">Answer</a>
+    <a data-tab="fit" href="#fit">Fit check</a>
+    <a data-tab="pillars" href="#pillars">Pillars</a>
+    <a data-tab="campus" href="#campus">By campus</a>
+    <a data-tab="order" href="#order">Per order</a>
+    <a data-tab="pnl" href="#pnl">Growth &amp; P&amp;L</a>
+    <a data-tab="reval" href="#reval">Revalidation</a>
+    <a data-tab="pilot" href="#pilot">Pilot &amp; rollout</a>
+    <a data-tab="inputs" href="#inputs">Assumptions</a>
+    <a data-tab="qa" href="#qa">Judge Q&amp;A</a>
+  </nav>
+</div></div>
+<main class="wrap">
+  <section class="view" id="v-answer"></section>
+  <section class="view" id="v-fit" hidden></section>
+  <section class="view" id="v-pillars" hidden></section>
+  <section class="view" id="v-campus" hidden></section>
+  <section class="view" id="v-order" hidden></section>
+  <section class="view" id="v-pnl" hidden></section>
+  <section class="view" id="v-reval" hidden></section>
+  <section class="view" id="v-pilot" hidden></section>
+  <section class="view" id="v-inputs" hidden></section>
+  <section class="view" id="v-qa" hidden></section>
+</main>
+<footer class="wrap foot">Working model for the Swiggy Food for Thought 2.0 case, v2: nine campus archetypes from the Campus Ecosystem Explorer, nine pillars from prototype v3, growth from the industry CAGR. The same model runs in the Excel workbook. Inputs tagged Assumed or To test are planning numbers to replace with the survey and the pilot. Private: not for public sharing without Swiggy's approval.</footer>
+
+<script>
+const SPEC = {"INPUTS": [["ind", "Online food delivery GOV growth (industry CAGR)", "%", 17, 19, 21, "src", "bain,redseer,swg_guide,eternal", "Bain-Swiggy 18%, Redseer 20-22%, Swiggy FY27 guidance 18-20%, Eternal 20%+", "growth"], ["ga", "Average order value growth a year", "%", 5, 6, 7, "src", "redseer_aov", "Redseer: industry AOV 6-8% CAGR", "growth"], ["gs", "Students in higher education growth a year", "%", 2, 3, 4, "asm", "aishe", "Enrolment and GER keep rising", "growth"], ["infl", "Rider pay and fee inflation a year", "%", 6, 5, 4, "asm", "", "Fixed rupee items rise with this", "growth"], ["sw", "Swiggy's share of campus orders today", "%", 43, 43, 43, "hyp", "explorer", "Swiggy does not publish a student share", "market"], ["mon", "Months on campus a year", "months", 10, 10, 10, "asm", "explorer", "Two long breaks", "market"], ["act_h", "Hostellers who order in a month", "%", 45, 45, 45, "hyp", "explorer,survey", "Replace with survey", "market"], ["act_p", "PG and flat students who order in a month", "%", 45, 45, 45, "hyp", "explorer,survey", "Replace with survey", "market"], ["act_d", "Day scholars who order in a month", "%", 15, 15, 15, "hyp", "explorer,survey", "Replace with survey", "market"], ["f_h", "Orders a month, hosteller (FY27)", "orders", 5, 5, 5, "src", "delhi,gnoida", "Studies: weekly to 3+ a week", "market"], ["f_p", "Orders a month, PG student (FY27)", "orders", 7, 7, 7, "hyp", "explorer", "No mess to fall back on", "market"], ["f_d", "Orders a month, day scholar (FY27)", "orders", 3, 3, 3, "hyp", "explorer", "", "market"], ["aov", "Average campus order value (FY27)", "₹", 200, 220, 240, "src", "gnoida", "Most student orders ₹150 to ₹400", "market"], ["take", "Commission and ads, share of food value", "%", 18, 20, 22, "asm", "comm", "Advertised 18-25%", "order"], ["pfee", "Platform fee per order", "₹", 10, 12, 14, "asm", "fee", "Planning value", "order"], ["dfee", "Delivery fee collected, solo campus order", "₹", 15, 15, 15, "asm", "toing", "Swiggy's delivery fee averages about ₹14.5; student offers cut it", "order"], ["sfee", "Hostel Drop slot fee", "₹", 9, 9, 9, "dec", "proto", "Same as the prototype's ₹9 day pass", "order"], ["rider", "Rider cost of one solo campus trip", "₹", 48, 45, 42, "der", "drhp", "₹56 per order on ₹428 AOV (FY24); campus trips shorter", "order"], ["extra", "Extra rider pay per added drop at the same gate", "₹", 12, 10, 10, "dec", "", "Rider earnings per hour go up", "order"], ["disc", "Student discount on a campus order", "%", 10, 10, 10, "asm", "rewards", "Student Rewards and campus coupons", "order"], ["rfund", "Discount points funded by restaurants on Hostel Drop", "pp", 2, 3, 4, "hyp", "", "Restaurants get batched pickups and forecasts", "order"], ["pay", "Payments, support and packaging", "%", 3, 3, 3, "asm", "", "", "order"], ["fail0", "Solo campus orders that fail at gate or cut-off", "%", 6, 5, 4, "hyp", "survey", "Survey question 1", "order"], ["fail1", "Hostel Drop orders that fail", "%", 2, 1.5, 1, "hyp", "", "Checkout blocks undeliverable orders", "order"], ["failc", "Swiggy's cost of one failed order (FY27)", "₹", 150, 150, 150, "asm", "", "Refund, wasted trip, goodwill credit", "order"], ["run", "Hostel Drops carried the last 300 m by runner or locker", "%", 50, 40, 30, "asm", "proto", "", "order"], ["runpay", "Pay per runner drop (FY27)", "₹", 10, 10, 10, "dec", "proto", "Prototype: ₹40 for 4 orders", "order"], ["batch_adj", "Orders per trip vs archetype value", "orders", -0.5, 0, 0.5, "hyp", "batch", "Pilot gate is 3 a trip", "order"], ["lost_mult", "Lost-order share vs archetype value", "x", 0.75, 1, 1.25, "hyp", "survey", "", "order"], ["recover", "Lost hosteller orders recovered (Campus Clock)", "%", 40, 60, 75, "hyp", "", "Last-call alert, slots, after-hours routes", "pillar"], ["share", "Swiggy share gain on live campuses", "pp", 2, 5, 8, "hyp", "", "Features rivals don't have", "pillar"], ["f_feed", "More orders from Feed and Ask (AI discovery)", "%", 3, 6, 9, "hyp", "", "Feed lenses, plain-words search", "pillar"], ["f_pulse", "More orders from Pulse polls and group-buy rooms", "%", 3, 5, 7, "hyp", "", "Hostel poll becomes a group order", "pillar"], ["f_pass", "More orders from passes", "%", 2, 4, 6, "hyp", "", "Pass holders order more", "pillar"], ["f_home", "More orders from Taste of Home", "%", 1, 3, 4, "hyp", "", "Out-of-state students", "pillar"], ["f_fuel", "More orders from Fuel Mode (protein, EatRight)", "%", 2, 3, 5, "src", "eatright", "Campus EatRight orders +40% YoY; 1 in 3 students", "pillar"], ["ads", "Campus Feed placements, share of campus GOV", "%", 0.5, 0.75, 1.0, "hyp", "", "Restaurants and brands buy placements", "pillar"], ["do_n", "Extra Dineout bookings per active student a year (Go Out)", "bookings", 0.5, 1.0, 1.5, "hyp", "dineout", "Dineout GOV +51% in FY26", "pillar"], ["do_gov", "Dineout booking value (FY27)", "₹", 1200, 1200, 1200, "asm", "", "Group of 4 at ₹300 a head", "pillar"], ["do_cm", "Dineout contribution, share of GOV", "%", 4.5, 4.5, 4.5, "src", "oohcm", "Going-out contribution margin 4.5%", "pillar"], ["sc_n", "Extra Scenes tickets per active student a year", "tickets", 0.2, 0.3, 0.5, "hyp", "", "Fests, gigs, screenings", "pillar"], ["sc_gov", "Scenes ticket value (FY27)", "₹", 400, 400, 400, "asm", "", "", "pillar"], ["sc_cm", "Scenes contribution, share of GOV", "%", 5, 5, 5, "asm", "", "", "pillar"], ["cp_adopt", "Campus+ members, share of hostel and PG users", "%", 4, 8, 12, "hyp", "proto", "", "pillar"], ["cp_price", "Campus+ price a month", "₹", 79, 79, 79, "dec", "proto", "Prototype price", "pillar"], ["cp_benefit", "Member deals funded by Swiggy, per member a month", "₹", 25, 20, 15, "asm", "proto", "Member drops; restaurants fund part", "pillar"], ["wk_adopt", "Day and week pass users, share of hostel and PG users", "%", 6, 10, 14, "hyp", "proto", "Day ₹9, week ₹29", "pillar"], ["wk_rev", "Day and week pass spend per user a month", "₹", 55, 55, 55, "der", "proto", "About 6 day passes or 2 week passes", "pillar"], ["pass_freq", "Pass users order more than average by", "%", 50, 50, 50, "asm", "", "Drives the slot fees they no longer pay", "pillar"], ["nc_orders", "Night canteen orders per campus a day", "orders", 25, 40, 60, "hyp", "proto", "Inside the gate, open till 2 AM", "pillar"], ["nc_aov", "Night canteen order value", "₹", 60, 60, 60, "src", "proto", "₹30 to ₹50 items", "pillar"], ["nc_cm", "Night canteen contribution per order", "₹", 3, 3, 3, "asm", "", "10% commission plus runner fee, less costs", "pillar"], ["lb_bags", "Last Bite bags per campus a day", "bags", 8, 15, 20, "hyp", "proto", "Surplus food in the last hour", "pillar"], ["lb_price", "Last Bite bag price", "₹", 89, 89, 89, "src", "proto", "₹79 and ₹99 in the prototype", "pillar"], ["lb_cm", "Last Bite contribution per bag", "₹", 19, 19, 19, "der", "", "25% commission, pickup, less payments", "pillar"], ["days", "Days a year canteen and Last Bite run", "days", 300, 300, 300, "asm", "", "", "pillar"], ["im_n", "Extra Instamart orders per active student a year", "orders", 1, 2, 3, "hyp", "", "Exam bundles, protein add-ons", "pillar"], ["im_aov", "Instamart order value (FY27)", "₹", 350, 350, 350, "asm", "", "", "pillar"], ["im_cm", "Instamart contribution, share of GOV", "%", 0, 1.5, 3, "asm", "q2", "Instamart CM was −1% in Q2 FY27, turning", "pillar"], ["club_orders", "Bulk orders per club a year", "orders", 3, 4, 6, "hyp", "proto", "Event registration, treasurer approval", "pillar"], ["club_gov", "Bulk order value (FY27)", "₹", 6000, 6000, 6000, "asm", "", "", "pillar"], ["club_cm", "Contribution on bulk orders", "%", 12, 12, 12, "asm", "", "One trip, high value", "pillar"], ["fc_partners", "Restaurants per campus paying for demand forecasts", "restaurants", 3, 5, 8, "hyp", "", "Event and Partner Network", "pillar"], ["fc_price", "Forecast subscription a month", "₹", 499, 499, 499, "asm", "", "", "pillar"], ["spon_mult", "Brand and fest sponsorship vs archetype value", "x", 0.6, 1, 1.4, "hyp", "", "", "pillar"], ["spon_margin", "Sponsorship margin after activation cost", "%", 60, 60, 60, "asm", "", "", "pillar"], ["out_supply", "Extra orders on outskirts campuses from scheduled runs", "%", 10, 20, 30, "hyp", "", "Partner network fills the supply gap", "pillar"], ["camp_mult", "Campuses in footprint vs base list", "x", 0.7, 1, 1.2, "asm", "streaks", "Campus Streaks runs in 4,800+ colleges", "scale"], ["ops", "Campus running cost a year", "₹ lakh", 1.1, 0.9, 0.8, "asm", "", "City lead share plus ambassadors", "scale"], ["setup", "One-time cost to open a campus", "₹ lakh", 0.8, 0.6, 0.5, "asm", "", "Rule check, pickup shelf or locker, launch", "scale"], ["tech0", "Tech build, FY28", "₹ Cr", 10, 8, 7, "asm", "", "Campus layer on existing stack and MCP", "scale"], ["tech", "Tech run cost a year after", "₹ Cr", 7, 6, 5, "asm", "", "About 25 people", "scale"], ["act", "Launch offer per newly won student", "₹", 150, 100, 80, "asm", "", "", "scale"], ["pilot", "Pilot cost (Q4 FY27)", "₹ Cr", 0.15, 0.15, 0.15, "asm", "", "Three campuses, eight weeks", "scale"]], "ARCH": [["nat", "Residential national institute", 150, 6000, 90, 5, 5, 1.1, 1.0, 1.0, 18, 4.5, 1, 60, 3.0, 1, 1, "IITs, NITs, IIITs, IISERs; 23 IITs, 31 NITs"], ["bsch", "Residential business school", 100, 900, 95, 5, 0, 1.4, 1.3, 1.3, 10, 3.5, 1, 25, 2.0, 1, 0, "21 IIMs plus ISB, XLRI, SPJIMR"], ["town", "Private university township", 150, 20000, 50, 30, 20, 1.1, 1.0, 1.0, 20, 5.0, 1, 150, 5.0, 1, 1, "LPU, VIT, MAHE, SRM, KIIT, Amity"], ["out", "New campus on the outskirts", 250, 1200, 95, 3, 2, 0.8, 0.8, 1.15, 30, 5.0, 1, 15, 0.5, 1, 0, "New IIMs, IIITs, NLUs, AIIMS 12-30 km out"], ["med", "Medical campus with hospital", 500, 1000, 70, 20, 10, 1.2, 1.3, 1.1, 15, 3.0, 2, 15, 0.5, 1, 1, "Of 839 medical colleges"], ["studio", "Law, architecture and design school", 300, 800, 50, 25, 25, 1.1, 1.1, 1.05, 12, 3.0, 2, 15, 1.0, 1, 1, "NLUs, NID, NIFT, SPA"], ["state", "Large state university campus", 350, 5000, 25, 20, 55, 0.7, 0.8, 0.85, 10, 3.5, 2, 40, 1.0, 1, 1, "Osmania, RTMNU, SPPU main campuses"], ["city", "City-centre day college", 1500, 2500, 5, 30, 65, 0.9, 0.9, 0.95, 5, 2.5, 3, 20, 0.75, 0, 1, "DU colleges, St. Xavier's, Hislop"], ["aff", "Affiliated college on the city edge", 1500, 2000, 15, 20, 65, 0.7, 0.8, 0.85, 8, 3.0, 3, 15, 0.5, 0, 0, "Private engineering and management colleges"]], "WAVE": {"1": [0.25, 0.6, 0.85, 1, 1], "2": [0.05, 0.3, 0.6, 0.85, 1], "3": [0, 0.1, 0.35, 0.65, 0.9]}, "RAMP": [0.5, 0.8, 1.0], "YEARS": ["FY28", "FY29", "FY30", "FY31", "FY32"], "SRC": {"aishe": ["Careers360: AISHE 2023-24, enrolment 4.50 crore", "https://news.careers360.com/aishe-2023-24-higher-education-enrolment-reaches-4-50-crore-female-enrolment-rises-42-percentage-since-2014-15"], "cw": ["Cushman & Wakefield and SAPFI: student housing in India", "https://www.cushmanwakefield.com/en/india/news/2020/01/the-next-big-thing-in-indian-realty-professionally-managed-student-accommodation"], "gnoida": ["Springer 2025: food ordering among medical students, Greater Noida", "https://link.springer.com/article/10.1186/s41110-025-00411-w"], "delhi": ["PMC: food delivery among medical and dental interns, Delhi", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8430309/"], "rewards": ["Swiggy, Aug 2025: Student Rewards at 3 lakh students, 3,500 campuses", "https://www.prnewswire.com/in/news-releases/swiggys-students-rewards-program-crosses-3-lakh-enrollments-signing-up-now-made-easier-with-valid-physical-college-id-302530176.html"], "streaks": ["Mediainfoline: Campus Streaks in 4,800+ colleges, 310 cities", "https://www.mediainfoline.com/uncategorized/swiggy-expands-campus-streaks"], "reach7": ["Indiantelevision: student programmes reach 7 lakh+ students, 3,600+ campuses", "https://indiantelevision.com/?p=210783"], "eatright": ["Swiggy via Passionate in Marketing, Nov 2026: campus EatRight orders +40% YoY", "https://www.passionateinmarketing.com/?p=771082"], "drhp": ["Outlook Business: Swiggy DRHP, delivery partner pay per order", "https://www.outlookbusiness.com/start-up/explainers/what-swiggys-ipo-filing-reveals-about-its-bid-to-take-on-zomato"], "contrib": ["Inc42: Swiggy revenue stack, contribution per order", "https://inc42.com/features/swiggy-revenue-stack-ipo-zomato-competition/"], "q2": ["Inc42: Swiggy Q2 FY27 results", "https://inc42.com/buzz/swiggy-q2-loss-narrows-16-yoy-to-%e2%82%b9922-cr-revenue-jumps-36/"], "swg_guide": ["Inc42: Swiggy keeps FY27 food GOV growth guidance of 18-20%", "https://inc42.com/buzz/swiggy-q2-loss-narrows-16-yoy-to-%e2%82%b9922-cr-revenue-jumps-36/"], "bain": ["Swiggy and Bain, How India Eats: food delivery 18% CAGR to ₹2.12 lakh Cr by 2030", "https://blog.swiggy.com/?p=19035"], "redseer": ["Redseer, State of India's Food Services 2026: online delivery 20-22% CAGR", "https://redseer.com/reports/state-of-indias-food-services-market/"], "redseer_aov": ["ANI via Punjab Kesari: Redseer projects AOV 6-8% CAGR, 19% market CAGR", "https://english.punjabkesari.com/business/indias-food-delivery-sector-poised-for-double-digit-growth-as-tier-2-adoption-and-frequency-rise-report/"], "eternal": ["BW Disrupt: Eternal expects 20%+ food delivery growth", "https://www.bwdisrupt.com/article/hard-to-predict-any-quarter-eternal-s-deepinder-goyal-on-food-business-growth-629702"], "dineout": ["Swiggy Capital Markets Day 2026: Dineout ₹4,600 Cr GOV FY26, ₹20-25k Cr by FY31", "https://www.swiggy.com/corporate/?p=18103"], "oohcm": ["Inc42: going-out contribution margin 4.5%", "https://inc42.com/features/swiggys-instamart-turns-a-corner/"], "toing": ["Startuptalky: Toing launch; Swiggy delivery fee averages ₹14.5", "https://startuptalky.com/news/swiggy-launches-toing-app"], "toing_ncr": ["Swiggy: Toing in 11 cities, zero platform fee", "https://www.swiggy.com/corporate/?p=16832"], "batch": ["arXiv: Batching and Matching for Food Delivery (Swiggy data)", "https://arxiv.org/abs/2008.12905"], "fee": ["Outlook Business: Swiggy platform fee timeline", "https://www.outlookbusiness.com/corporate/swiggy-platform-fee-hike-brings-it-on-par-with-zomato-charges"], "comm": ["Deccan Herald: restaurant commissions and mark-ups", "https://deccanherald.com/india/karnataka/bengaluru/bengaluru-restaurants-say-food-delivery-apps-sharply-cut-payouts-4092470"], "grubhub": ["Restaurant Dive: Grubhub campus programme at 360+ universities", "https://www.restaurantdive.com/news/grubhub-expands-campus-dining-program-60-more-colleges/724855/"], "explorer": ["Our Campus Ecosystem Explorer (archetypes, sizing), Dec 2026", ""], "proto": ["Our prototype v3 (udanzo-p.github.io/Dec_Swiggy_Prototype)", "https://udanzo-p.github.io/Dec_Swiggy_Prototype/"], "survey": ["Our campus survey and gate observation (planned)", ""]}};
+/* Swiggy Campus model v2: same maths as model.py and the Excel workbook */
+function perOrder(g, aov, batch, yy){
+  const ix=Math.pow(1+g.infl/100,yy), t=g.take/100;
+  const solo=[["Commission and ads",aov*t],["Platform fee",g.pfee*ix],["Delivery fee from student",g.dfee*ix],
+    ["Rider pay",-g.rider*ix],["Student discount",-aov*g.disc/100],["Payments and support",-aov*g.pay/100],["Failed orders",-g.fail0/100*g.failc*ix]];
+  const rb=(g.rider+g.extra*(batch-1))/batch*ix;
+  const drop=[["Commission and ads",aov*t],["Platform fee",g.pfee*ix],["Slot fee from student",g.sfee*ix],["Rider pay, shared",-rb],
+    ["Student discount, Swiggy part",-aov*(g.disc-g.rfund)/100],["Payments and support",-aov*g.pay/100],["Failed orders",-g.fail1/100*g.failc*ix],
+    ["Runner or locker, last 300 m",-g.run/100*g.runpay*ix]];
+  const s=l=>l.reduce((a,x)=>a+x[1],0);
+  return {solo,drop,c0:s(solo),c1:s(drop),rb};
+}
+function runModel(g, ARCH, WAVE, RAMP, YEARS){
+  const gf=(1+g.ind/100)/((1+g.gs/100)*(1+g.ga/100))-1;
+  const rows=[], Y=YEARS.map(()=>({}));
+  const add=(i,k,v)=>{Y[i][k]=(Y[i][k]||0)+v;};
+  ARCH.forEach(a=>{
+    const [k,n,N0,S,ph,pp,pd,am,fm,aovm,lost0,batch0,wave,clubs,spon,nc,lb]=a;
+    const N=N0*g.camp_mult, lost=Math.min(60,lost0*g.lost_mult), batch=Math.max(1.5,batch0+g.batch_adj);
+    const bsA=Math.min(0.85,(0.75*ph+0.35*pp+0.15*pd)/100);
+    let prev=0; const adds=[];
+    YEARS.forEach((y,i)=>{
+      const yy=i+1, live=N*WAVE[wave][i], ad=live-prev; adds.push(ad);
+      let m=0; if(live>0){ for(let j=0;j<=i;j++) m+=adds[j]*RAMP[Math.min(i-j,2)]; m/=live; }
+      const st=live*S*Math.pow(1+g.gs/100,yy)/1e5;
+      const H=st*ph/100,P=st*pp/100,D=st*pd/100;
+      const fx=Math.pow(1+gf,yy), gaix=Math.pow(1+g.ga/100,yy), ix=Math.pow(1+g.infl/100,yy);
+      const aH=H*g.act_h/100*am, aP=P*g.act_p/100*am, aD=D*g.act_d/100*am;
+      const oH=aH*g.f_h*fm*fx*g.mon, oP=aP*g.f_p*fm*fx*g.mon, oD=aD*g.f_d*fm*fx*g.mon;
+      const pool=oH+oP+oD, base=pool*g.sw/100, aov=g.aov*aovm*gaix;
+      const po=perOrder(g,aov,batch,yy), c0=po.c0, c1=po.c1;
+      const bs=bsA*m, blend=bs*c1+(1-bs)*c0;
+      const rec=oH*g.sw/100*lost/(100-lost)*g.recover/100*m;
+      const fsum=(g.f_feed+g.f_pulse+g.f_pass+g.f_home+g.f_fuel)/100;
+      const fi=base*fsum*m, si=pool*g.share/100*m, sup=k==="out"?base*g.out_supply/100*m:0, inc=rec+fi+si+sup;
+      const sh=(g.sw+g.share*m)/100, actS=(aH+aP+aD)*sh, hp=(aH+aP)*sh;
+      const save=base*bs*(c1-c0)/100, incC=inc*blend/100;
+      const ads=(base+inc)*aov*g.ads/100*m/100;
+      const do_g=actS*g.do_n*g.do_gov*gaix*m/100, sc_g=actS*g.sc_n*g.sc_gov*gaix*m/100;
+      const gout=do_g*g.do_cm/100+sc_g*g.sc_cm/100;
+      const cpU=hp*g.cp_adopt/100*m, wkU=hp*g.wk_adopt/100*m;
+      const opu=((g.f_h*ph+g.f_p*pp)/Math.max(ph+pp,1))*fm*fx*(1+g.pass_freq/100);
+      const waived=(cpU+wkU)*opu*g.mon*bs*g.sfee*ix/100;
+      const passes=(cpU*(g.cp_price-g.cp_benefit)+wkU*g.wk_rev)*g.mon/100-waived;
+      const nc_g=live*m*nc*g.nc_orders*g.days*g.nc_aov/1e7, lb_g=live*m*lb*g.lb_bags*g.days*g.lb_price/1e7;
+      const canteen=live*m*nc*g.nc_orders*g.days*g.nc_cm/1e7, lastbite=live*m*lb*g.lb_bags*g.days*g.lb_cm/1e7;
+      const im_g=actS*g.im_n*g.im_aov*gaix*m/100, im=im_g*g.im_cm/100;
+      const club_g=live*clubs*g.club_orders*g.club_gov*gaix*m/1e7, club=club_g*g.club_cm/100;
+      const spons=live*spon*g.spon_mult*g.spon_margin/100*m/100;
+      const fcast=live*g.fc_partners*g.fc_price*12*m/1e7;
+      const ops=(prev+live)/2*g.ops/100, setup=ad*g.setup/100;
+      const won=(aH+aP+aD)*g.share/100*m;
+      const gov=(base+inc)*aov/100;
+      const incGov=inc*aov/100+do_g+sc_g+nc_g+lb_g+im_g+club_g;
+      const earn=ads+gout+passes+canteen+lastbite+im+club+spons+fcast;
+      const ebitda=save+incC+earn-ops-setup;
+      const fF=fi*(g.f_feed/100/fsum), fP=fi*(g.f_pulse/100/fsum), fPa=fi*(g.f_pass/100/fsum), fH=fi*(g.f_home/100/fsum), fFu=fi*(g.f_fuel/100/fsum);
+      const r={k,n,y,i,live,add:ad,m,st,H,P,D,pool,base,aov,c0,c1,bs,rec,fi,si,sup,inc,actS,save,incC,ads,gout,do_g,sc_g,passes,canteen,lastbite,im,club,spons,fcast,ops,setup,won,gov,incGov,earn,ebitda,cpU,wkU,fF,fP,fPa,fH,fFu,batch,lost};
+      rows.push(r);
+      Object.keys(r).forEach(kk=>{ if(typeof r[kk]==="number" && !["i","batch","lost","aov","c0","c1","bs","m"].includes(kk)) add(i,kk,r[kk]); });
+      prev=live;
+    });
+  });
+  let cum=-g.pilot, prevWon=0, pay=null;
+  Y.forEach((T,i)=>{
+    T.tech=i===0?g.tech0:g.tech; T.actv=Math.max(0,T.won-prevWon)*g.act/100; prevWon=T.won;
+    T.ebitda=T.save+T.incC+T.earn-T.ops-T.setup-T.tech-T.actv; cum+=T.ebitda; T.cum=cum;
+    if(pay===null && cum>0) pay=YEARS[i];
+    const share=x=>T.inc>0?T.incC*x/T.inc:0;
+    T.pil={
+      clock:T.save+share(T.rec), feed:T.ads+share(T.fF), pulse:share(T.fP), goout:T.gout, pass:T.passes+share(T.fPa),
+      services:T.canteen+T.lastbite+share(T.fH), fuel:T.im+share(T.fFu), clubs:T.club+T.spons+T.fcast+share(T.sup), identity:share(T.si)
+    };
+  });
+  return {rows,Y,pay};
+}
+
+
+"use strict";
+{
+const {INPUTS, ARCH, WAVE, RAMP, YEARS, SRC} = SPEC;
+const SKEYS = Object.keys(SRC);
+const TAGS = {src:"Sourced",der:"Derived",asm:"Assumed",hyp:"To test",dec:"Decision"};
+const tag = t => `<span class="tag ${t}" title="${TAGS[t]}">${TAGS[t]}</span>`;
+const sref = keys => keys ? keys.split(",").filter(Boolean).map(k => `<sup class="s"><a href="#src-${k}" data-go="inputs">[${SKEYS.indexOf(k)+1}]</a></sup>`).join("") : "";
+const META = {}; INPUTS.forEach(r => META[r[0]] = r);
+const A = {}; INPUTS.forEach(r => A[r[0]] = r[4]);
+const GROUPS = {growth:"Growth (industry CAGR)", market:"Market (from the Explorer)", order:"Per order", pillar:"Pillars: what Swiggy Campus changes", scale:"Scale and cost"};
+const AK = {}; ARCH.forEach((a,i)=>AK[a[0]]=i);
+const PIL = [
+ ["clock","Campus Clock and Hostel Drop","Nearby gate check, last-call bar, Pulse drop slots, Runner","Last 300 m at the gate; the after-mess gap","var(--s1)"],
+ ["feed","Feed and Ask (AI discovery)","Feed, lenses, Ask box","Discovery for small budgets and late nights","#7b61ff"],
+ ["pulse","Pulse and group-buy rooms","Pulse polls, Deals group-buy","Group orders a wing already makes","#c2185b"],
+ ["goout","Go Out (Dineout and Scenes)","Go Out, events","Occasions that respect hostel in-time","var(--s2)"],
+ ["pass","Pass and Campus+","Pass, Campus+ card","Small tickets: fees that fit a student budget","#8a5a00"],
+ ["services","Campus+ services","Night canteen, Taste of Home, Last Bite","After cut-off food; homesick out-of-state students","var(--s3)"],
+ ["fuel","Fuel Mode and Exam mode","Protein lens, Instamart bundles","Health goals; exam-week nights","#0b5d7a"],
+ ["clubs","Clubs, Event and Partner Network","Club account, event registration, forecasts","Clubs paying out of pocket; outskirts supply gap","#5b4bb7"],
+ ["identity","Campus identity","The Campus tab as a whole","One offer for every student type today","#6c7a75"]
+];
+
+/* ---------- format ---------- */
+const f0 = x => Math.round(x).toLocaleString("en-IN");
+const f1 = x => (Math.round(x*10)/10).toLocaleString("en-IN",{minimumFractionDigits:1,maximumFractionDigits:1});
+const neg = x => Math.round(x*10)/10 < 0;
+const rs = x => (neg(x)?"−":"")+"₹"+f1(Math.abs(x));
+const rs0 = x => (Math.round(x)<0?"−":"")+"₹"+f0(Math.abs(x));
+const cr = x => (Math.round(x)<0?"−":"")+"₹"+f0(Math.abs(x))+" Cr";
+const pc = x => (Math.round(x*1000)/10).toLocaleString("en-IN",{maximumFractionDigits:1})+"%";
+const lk = l => l>=100 ? f1(l/100)+" crore" : f0(l)+" lakh";
+const $ = id => document.getElementById(id);
+const sgn = x => Math.round(x*10)/10<0 ? "neg" : "pos";
+const run = (a=A) => runModel(a, ARCH, WAVE, RAMP, YEARS);
+
+/* ---------- shared pieces ---------- */
+const head = (eye,title,lead) => `<div><span class="eyebrow">${eye}</span><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:""}</div>`;
+const deck = txt => `<div class="deck"><b>Slide line:</b> ${txt}</div>`;
+function unitFmt(k,v){
+  const u = META[k][2];
+  if (u==="₹") return "₹"+(Number.isInteger(v)?v.toLocaleString("en-IN"):v.toFixed(1));
+  if (u==="%") return v+"%"; if (u==="pp") return v+" pp"; if (u==="x") return v+"x";
+  if (u==="₹ lakh") return "₹"+v+" L"; if (u==="₹ Cr") return "₹"+v+" Cr";
+  if (k==="batch_adj") return (v>0?"+":"")+v;
+  return v.toLocaleString("en-IN");
+}
+function lever(k){
+  const r = META[k], lo=Math.min(r[3],r[5]), hi=Math.max(r[3],r[5]);
+  const span = Math.max(Math.abs(r[4])*1.0, hi-lo, 1);
+  let min = Math.min(lo, r[4]) - span*0.6, max = Math.max(hi, r[4]) + span*0.6;
+  if (min<0 && lo>=0) min=0;
+  const step = (Math.abs(r[4])<5 && !Number.isInteger(r[4])) || max-min<6 ? 0.05 : (max-min>500?10:(max-min>60?1:0.5));
+  return `<div class="lv"><label for="in-${k}">${r[1]}</label><output id="out-${k}" class="num"></output>
+  <input type="range" id="in-${k}" data-k="${k}" min="${+min.toFixed(2)}" max="${+max.toFixed(2)}" step="${step}" value="${A[k]}">
+  <small>${tag(r[6])}${sref(r[7])} ${r[8]}</small></div>`;
+}
+const levers = grp => `<div class="levers">${INPUTS.filter(r=>r[9]===grp).map(r=>lever(r[0])).join("")}</div>`;
+const presets = () => `<div class="presets" role="group" aria-label="Scenario"><button type="button" data-p="cons">Conservative</button><button type="button" data-p="base">Base</button><button type="button" data-p="amb">Ambitious</button></div>`;
+function wf(lines,total,label,scale){
+  let run_=0, h="";
+  const X=v=>(v+scale)/(2*scale)*100;
+  lines.forEach(([n,v])=>{ const a=run_, b=run_+v; run_=b; const lo=Math.min(a,b), hi=Math.max(a,b);
+    h+=`<div class="r"><span>${n}</span><div class="trk"><b style="left:${X(0)}%"></b><i style="left:${X(lo)}%;width:${Math.max(.4,X(hi)-X(lo))}%;background:${v<0?"var(--neg)":"var(--s1)"};opacity:.85"></i></div><span class="v ${v<0?"neg":""}">${rs(v)}</span></div>`; });
+  h+=`<div class="r end"><span>${label}</span><div class="trk"><b style="left:${X(0)}%"></b><i style="left:${X(Math.min(0,total))}%;width:${Math.max(.6,Math.abs(X(total)-X(0)))}%;background:${total<0?"var(--neg)":"var(--good)"}"></i></div><span class="v ${sgn(total)}">${rs(total)}</span></div>`;
+  return `<div class="wf">${h}</div>`;
+}
+function hbars(items, fmt=cr){
+  const mx = Math.max(...items.map(x=>Math.abs(x[1])),1);
+  return `<div class="wf">${items.map(([n,v,col])=>`<div class="r"><span>${n}</span><div class="trk"><i style="left:0;width:${Math.max(.5,Math.abs(v)/mx*100)}%;background:${v<0?"var(--neg)":(col||"var(--s1)")}"></i></div><span class="v ${v<0?"neg":""}">${fmt(v)}</span></div>`).join("")}</div>`;
+}
+function chartSvg(Y){
+  const W=720,H=270,pl=48,pr=16,pt=16,pb=34,n=Y.length,bw=(W-pl-pr)/n;
+  const vals=Y.flatMap(y=>[y.save+Math.max(0,y.incC)+Math.max(0,y.earn), -(y.ops+y.setup+y.tech+y.actv)+Math.min(0,y.incC), y.ebitda]);
+  const max=Math.max(...vals,10), min=Math.min(...vals,0);
+  const Yp=v=>pt+(max-v)/(max-min)*(H-pt-pb);
+  let g="";
+  for(let t=0;t<=4;t++){const v=min+(max-min)*t/4; g+=`<line x1="${pl}" x2="${W-pr}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Yp(v)+4}" text-anchor="end">${f0(v)}</text>`;}
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${Yp(0)}" y2="${Yp(0)}" stroke="var(--ink2)"/>`;
+  Y.forEach((y,i)=>{ const x=pl+i*bw+bw*.18, w=bw*.3; let top=0;
+    [[y.save,"var(--s1)"],[y.incC,"var(--s2)"],[y.earn,"var(--s3)"]].forEach(([v,c])=>{ if(v>0){ g+=`<rect x="${x}" y="${Yp(top+v)}" width="${w}" height="${Yp(top)-Yp(top+v)}" fill="${c}"/>`; top+=v; }});
+    const cost=y.ops+y.setup+y.tech+y.actv+Math.max(0,-y.incC);
+    g+=`<rect x="${x+w+4}" y="${Yp(0)}" width="${w}" height="${Yp(-cost)-Yp(0)}" fill="var(--neg)" opacity=".75"/>`;
+    g+=`<circle cx="${x+w+2}" cy="${Yp(y.ebitda)}" r="4.5" fill="var(--ink)"/><text x="${x+w+2}" y="${Yp(y.ebitda)-9}" text-anchor="middle" style="font-weight:600;fill:var(--ink)">${f0(y.ebitda)}</text>`;
+    g+=`<text x="${pl+i*bw+bw/2}" y="${H-12}" text-anchor="middle">${YEARS[i]}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="EBITDA impact by year">${g}</svg>`;
+}
+
+/* ================= views ================= */
+function vAnswer(){
+  const R=run(), Y=R.Y, L=Y[4], P=L.pil, ptot=Object.values(P).reduce((a,b)=>a+b,0);
+  const nat=R.rows.find(r=>r.k==="nat"&&r.i===0);
+  const po=perOrder(A, A.aov, ARCH[0][11]+A.batch_adj, 0);
+  const notBatch = ptot>0 ? 1-P.clock/ptot : 0;
+  $("v-answer").innerHTML = `
+  ${head("Business Impact · the answer","Swiggy Campus turns India's least profitable orders into a ₹"+f0(L.ebitda)+" Cr a year business, and grows with the market.",
+   "Nine pillars, nine kinds of campus, five years. Hostel Drop fixes the cost of a small campus order; the other eight pillars add orders, occasions and new revenue. Campus food on Swiggy grows with the industry at "+A.ind+"% a year, so every number rises as campuses go live and mature.")}
+  ${deck(`By FY32, on ${f0(L.live)} campuses, Swiggy Campus adds ${cr(L.incGov)} of GOV a year and ${cr(L.ebitda)} of EBITDA, ${cr(L.cum)} over five years. ${pc(notBatch)} of what the pillars earn comes from things other than batching.`)}
+  <div class="grid g5">
+    <div class="kpi dark"><span class="eyebrow">EBITDA impact, FY32</span><div class="v">${cr(L.ebitda)}</div><div class="l">From ${cr(Y[0].ebitda)} in FY28 ${tag("der")}</div></div>
+    <div class="kpi"><span class="eyebrow">Extra GOV, FY32</span><div class="v">${cr(L.incGov)}</div><div class="l">Food, Dineout, Scenes, Instamart, canteen, clubs</div></div>
+    <div class="kpi"><span class="eyebrow">Campus food GOV, FY32</span><div class="v">${cr(L.gov)}</div><div class="l">On ${lk(L.st)} students; ${lk(L.actS)} on Swiggy</div></div>
+    <div class="kpi"><span class="eyebrow">Five-year cumulative</span><div class="v">${cr(L.cum)}</div><div class="l">After a ₹${f0(A.pilot*100)} lakh pilot; payback ${R.pay||"after FY32"}</div></div>
+    <div class="kpi"><span class="eyebrow">Per campus order</span><div class="v"><span class="${sgn(po.c0)}">${rs0(po.c0)}</span> → <span class="${sgn(po.c1)}">${rs0(po.c1)}</span></div><div class="l">Solo vs Hostel Drop, residential institute, today's prices</div></div>
+  </div>
+  <div class="panel"><div class="sec-h"><h2>Nine pillars, one per part of the prototype</h2><span class="note">FY32, ₹ Cr before shared costs of ${cr(L.ops+L.setup+L.tech+L.actv)}</span></div>
+   <div style="margin-top:12px">${hbars(PIL.map(p=>[p[1],P[p[0]],p[4]]))}</div>
+   <p class="note" style="margin-top:10px">Demand pillars (Feed, Pulse, Taste of Home, Fuel) add a lot of GOV but little margin each, because a small campus order only pays when it rides a shared trip. That is why Hostel Drop sits underneath all of them.</p></div>
+  <div class="grid g2">
+   <div class="panel chart"><div class="sec-h"><h2>EBITDA impact by year</h2><span class="note">₹ Cr</span></div>
+    <div class="legend" style="margin:8px 0"><span><i style="background:var(--s1)"></i>Save</span><span><i style="background:var(--s2)"></i>Grow</span><span><i style="background:var(--s3)"></i>Earn</span><span><i style="background:var(--neg)"></i>Cost</span><span><i style="background:var(--ink);border-radius:50%"></i>EBITDA impact</span></div>
+    ${chartSvg(Y)}</div>
+   <div class="panel"><h2>Why Swiggy, and why now</h2><ul class="tight">
+    <li>Student programmes already reach 7 lakh+ students on 3,600+ campuses, and Campus Streaks runs in 4,800+ colleges ${tag("src")}${sref("reach7,streaks")}: Swiggy knows who is a student and where.</li>
+    <li>Swiggy already batches orders and times riders to food readiness; a hostel gate is the easiest batch there is ${tag("src")}${sref("batch")}.</li>
+    <li>Swiggy is already chasing this student with Toing, its budget app with no platform fee ${tag("src")}${sref("toing_ncr")}. Toing lowers the price; Swiggy Campus fixes the gate, the cut-off and the cost to serve.</li>
+    <li>Campus EatRight orders grew 40% a year, and one in three campus users orders one ${tag("src")}${sref("eatright")}: the Fuel pillar starts from real demand.</li>
+    <li>Dineout plans to grow about 5x by FY31 ${tag("src")}${sref("dineout")}; students are its fastest-growing diners, and Go Out feeds it.</li>
+   </ul></div>
+  </div>`;
+}
+
+function vFit(){
+  const R=run(), L=R.Y[4], P=L.pil;
+  const rows=[
+   ["Feed (discover, not search)","A feed of what is around, ranked by time, budget and goal","Discovery for small budgets; behaviour tab: late-night, friend-led orders","Feed and Ask: placements, +"+A.f_feed+"% orders",cr(P.feed),"ok"],
+   ["Ask: \"high protein under 200\"","Plain words, not filters","Health is the fastest-growing student choice","Feed and Ask; Fuel Mode",cr(P.fuel),"ok"],
+   ["Nearby: map and gate check","See which outlet arrives before the gate closes","Need 1: the last 300 m at the gate","Campus Clock: lost orders recovered",lk(L.rec)+" orders","ok"],
+   ["Cart: hostel drop slot, group-buy, locker","Cheaper, on-time delivery to the hostel","Need 2: small tickets; Need 1: gate","Hostel Drop: ₹"+A.sfee+" slot, "+ARCH[0][11]+" orders a trip",cr(L.save),"ok"],
+   ["Go Out: occasion, budget per head, back-by-in-time","Birthday dinner that respects curfew","Occasions and squad outings; in-time rules","Go Out: Dineout and Scenes",cr(P.goout),"ok"],
+   ["Pulse: hostel poll, drop slots, verified gate rule","Decide together, order together","Collective ordering; rules verified with the office","Pulse and group-buy",cr(P.pulse),"ok"],
+   ["Pass: day ₹9, week ₹29, Campus+ ₹79","Pay for delivery the way you order","Small tickets, mid-month money crunch","Pass and Campus+",cr(P.pass),"fix"],
+   ["Campus+ home: exam mode, night canteen, taste of home","Food after cut-off; home food","Need 3: the after-mess gap; out-of-state students","Campus+ services",cr(P.services),"ok"],
+   ["Campus+ deals: member drops, group-buy rooms, Last Bite","Cheaper late food","Affordability; restaurant surplus","Campus+ services (Last Bite)",cr(L.lastbite),"ok"],
+   ["Campus+ wallet: allowance and parent view","Safe daily spend; parents see totals","Mid-month crunch","Not monetised; a retention tool","—","note"],
+   ["Campus+ club: register an event, bulk order","Clubs stop paying out of pocket","Clubs and fests; outskirts supply","Clubs, Event and Partner Network",cr(P.clubs),"ok"],
+   ["Campus+ runner: earn on the last 300 m","Pocket money; faster drops","Riders can't cross the gate","Cost inside Hostel Drop: ₹"+A.runpay+" a drop","cost","ok"]
+  ];
+  const st={ok:'<span class="pill ok">Matches</span>',fix:'<span class="pill no">Fix one number</span>',note:'<span class="pill">Not in the money</span>'};
+  $("v-fit").innerHTML = `
+  ${head("Fit check","Does the model tell the same story as the prototype and the Explorer?",
+   "Every screen of prototype v3 is checked against the value it promises the student, the Explorer need it answers, and the line of the model that earns from it.")}
+  ${deck("Every screen in the prototype maps to an unmet need from our campus research and to a line in the P&L. One price needs aligning before the video.")}
+  <div class="panel"><div class="tw"><table>
+   <tr><th>Prototype screen</th><th>Value to the student</th><th>Explorer need it answers</th><th>Model line</th><th class="n">FY32</th><th>Status</th></tr>
+   ${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="note">${r[2]}</td><td>${r[3]}</td><td class="n">${r[4]}</td><td>${st[r[5]]}</td></tr>`).join("")}
+  </table></div></div>
+  <div class="grid g2">
+   <div class="panel"><h2>Fix before recording</h2><ul class="tight">
+    <li><b>Pass card fee.</b> The prototype compares passes with "₹35 fee per order". The model charges ₹${A.pfee} platform plus ₹${A.dfee} delivery (₹${A.pfee+A.dfee}) solo, or a ₹${A.sfee} Hostel Drop slot. Either change the card to ₹${A.pfee+A.dfee}, or label ₹35 as "fees in a city without Student Rewards".</li>
+    <li><b>Campus+ "free delivery on hostel drops".</b> At ₹${A.cp_price} this waives more slot fees than it earns for heavy users, so passes run at about ${cr(L.passes)} in FY32. Say so on the slide: passes buy frequency and loyalty. Or cap free drops at 15 a month.</li>
+    <li><b>Wallet.</b> The model gives it no revenue. Keep it in the demo as a parent-trust feature, not a money line.</li>
+   </ul></div>
+   <div class="panel"><h2>Explorer's top needs, and where the money is</h2><ul class="tight">
+    <li><b>Last 300 m at the gate</b> → Campus Clock and Hostel Drop: ${cr(P.clock)} in FY32.</li>
+    <li><b>Small tickets lose money</b> → Hostel Drop and passes: solo ${rs(run().rows[0].c0)} vs shared ${rs(run().rows[0].c1)} per order (FY28, residential institute).</li>
+    <li><b>The after-mess gap</b> → night canteen, Last Bite, late slots: ${cr(P.services)}.</li>
+    <li><b>Outskirts supply gap</b> → Event and Partner Network, scheduled runs: inside ${cr(P.clubs)}.</li>
+    <li><b>The Explorer's priority list:</b> Campus Clock, Hostel Drop and one student hook (Fuel). All three are pillars here.</li>
+   </ul></div>
+  </div>`;
+}
+
+function vPillars(){
+  const R=run(), Y=R.Y;
+  const tot=Y.map(y=>Object.values(y.pil).reduce((a,b)=>a+b,0));
+  $("v-pillars").innerHTML = `
+  ${head("Pillars","What each part of Swiggy Campus earns, year by year",
+   "Contribution on extra orders is shared between pillars by the orders each adds. Earn lines are counted where they arise. Shared costs (campus teams, openings, tech, launch offers) sit below.")}
+  ${deck(`Hostel Drop makes the small order pay; the other eight pillars add ${cr(tot[4]-Y[4].pil.clock)} a year by FY32.`)}
+  ${presets()}
+  <div class="panel"><div class="tw"><table>
+   <tr><th>Pillar</th><th>Prototype screens</th>${YEARS.map(y=>`<th class="n">${y}</th>`).join("")}</tr>
+   ${PIL.map(p=>`<tr><td><b>${p[1]}</b></td><td class="note">${p[2]}</td>${Y.map(y=>`<td class="n ${y.pil[p[0]]<0?"neg":""}">${cr(y.pil[p[0]])}</td>`).join("")}</tr>`).join("")}
+   <tr class="sub"><td><b>Pillars before shared costs</b></td><td></td>${tot.map(v=>`<td class="n">${cr(v)}</td>`).join("")}</tr>
+   <tr><td>Shared costs</td><td></td>${Y.map(y=>`<td class="n neg">${cr(-(y.ops+y.setup+y.tech+y.actv))}</td>`).join("")}</tr>
+   <tr class="tot"><td>EBITDA impact</td><td></td>${Y.map(y=>`<td class="n">${cr(y.ebitda)}</td>`).join("")}</tr>
+  </table></div></div>
+  <div class="grid g2">
+   <div class="panel"><h2>Extra orders by source, FY32</h2><div style="margin-top:10px">${hbars([
+     ["Lost orders recovered (Campus Clock)",Y[4].rec,"var(--s1)"],["Feed and Ask",Y[4].fF,"#7b61ff"],["Pulse and group-buy",Y[4].fP,"#c2185b"],
+     ["Passes",Y[4].fPa,"#8a5a00"],["Taste of Home",Y[4].fH,"var(--s3)"],["Fuel Mode",Y[4].fFu,"#0b5d7a"],["Students won from other apps",Y[4].si,"#6c7a75"],["Outskirts supply runs",Y[4].sup,"#5b4bb7"]],
+     v=>lk(v))}</div><p class="note" style="margin-top:8px">${lk(Y[4].inc)} extra orders in FY32, worth ${cr(Y[4].inc*Y[4].gov/(Y[4].base+Y[4].inc))} of food GOV.</p></div>
+   <div class="panel"><h2>New revenue lines, FY32</h2><div style="margin-top:10px">${hbars([
+     ["Campus Feed placements",Y[4].ads,"#7b61ff"],["Club bulk orders",Y[4].club,"#5b4bb7"],["Brand and fest sponsorship",Y[4].spons,"#5b4bb7"],
+     ["Last Bite",Y[4].lastbite,"var(--s3)"],["Go Out (Dineout, Scenes)",Y[4].gout,"var(--s2)"],["Restaurant demand forecasts",Y[4].fcast,"#5b4bb7"],
+     ["Night canteen",Y[4].canteen,"var(--s3)"],["Instamart bundles",Y[4].im,"#0b5d7a"],["Passes, net of waived fees",Y[4].passes,"#8a5a00"]])}</div></div>
+  </div>
+  <div class="panel"><h2>Move the pillar levers</h2><p class="note" style="margin:4px 0 10px">Changes carry through every tab.</p>${levers("pillar")}</div>`;
+}
+
+function vCampus(){
+  const R=run(), last=R.rows.filter(r=>r.i===4);
+  const Lt=R.Y[4];
+  $("v-campus").innerHTML = `
+  ${head("By campus","Nine kinds of campus, nine different businesses",
+   "Each archetype from the Explorer has its own residency mix, gate losses, trip size and rollout wave. Residential campuses pay through Hostel Drop; day colleges pay through Go Out, Last Bite and clubs.")}
+  ${deck(`Private university townships and residential institutes earn the most per campus; day colleges come last and earn mainly from Go Out, Last Bite and clubs, not from delivery.`)}
+  <div class="panel"><div class="tw"><table>
+   <tr><th>Archetype</th><th class="n">Wave</th><th class="n">Campuses FY32</th><th class="n">Students</th><th class="n">Hostel Drop share</th><th class="n">Solo order</th><th class="n">Hostel Drop order</th><th class="n">Save</th><th class="n">Grow</th><th class="n">Earn</th><th class="n">Campus costs</th><th class="n">Contribution</th><th class="n">Per campus</th></tr>
+   ${last.map(r=>{const a=ARCH[AK[r.k]]; return `<tr><td><b>${r.n}</b><div class="note">${a[17]}</div></td><td class="n">${a[12]}</td><td class="n">${f0(r.live)}</td><td class="n">${lk(r.st)}</td><td class="n">${pc(r.bs)}</td><td class="n ${sgn(r.c0)}">${rs(r.c0)}</td><td class="n ${sgn(r.c1)}">${rs(r.c1)}</td><td class="n">${cr(r.save)}</td><td class="n ${r.incC<0?"neg":""}">${cr(r.incC)}</td><td class="n">${cr(r.earn)}</td><td class="n neg">${cr(-(r.ops+r.setup))}</td><td class="n"><b>${cr(r.ebitda)}</b></td><td class="n">₹${f1(r.live?r.ebitda/r.live*100:0)} L</td></tr>`;}).join("")}
+   <tr class="tot"><td>Total</td><td></td><td class="n">${f0(Lt.live)}</td><td class="n">${lk(Lt.st)}</td><td></td><td></td><td></td><td class="n">${cr(Lt.save)}</td><td class="n">${cr(Lt.incC)}</td><td class="n">${cr(Lt.earn)}</td><td class="n neg">${cr(-(Lt.ops+Lt.setup))}</td><td class="n">${cr(Lt.save+Lt.incC+Lt.earn-Lt.ops-Lt.setup)}</td><td></td></tr>
+  </table></div><p class="note" style="margin-top:8px">FY32, base case, prices of that year ${tag("der")}. Contribution here is before tech and launch offers (${cr(Lt.tech+Lt.actv)}), which gives the P&L's ${cr(Lt.ebitda)}.</p></div>
+  <div class="grid g2">
+   <div class="panel"><h2>Contribution per live campus, FY32</h2><div style="margin-top:10px">${hbars(last.map(r=>[r.n, r.live?r.ebitda/r.live*100:0]).sort((a,b)=>b[1]-a[1]), v=>"₹"+f1(v)+" L")}</div></div>
+   <div class="panel"><h2>Archetype inputs</h2><div class="tw"><table>
+    <tr><th>Archetype</th><th class="n">Campuses</th><th class="n">Avg students</th><th class="n">Hostel / PG / day</th><th class="n">Lost today</th><th class="n">Trip size</th></tr>
+    ${ARCH.map(a=>`<tr><td>${a[1]}</td><td class="n">${f0(a[2]*A.camp_mult)}</td><td class="n">${f0(a[3])}</td><td class="n">${a[4]} / ${a[5]} / ${a[6]}</td><td class="n">${f0(Math.min(60,a[10]*A.lost_mult))}%</td><td class="n">${Math.max(1.5,a[11]+A.batch_adj)}</td></tr>`).join("")}
+   </table></div><p class="note" style="margin-top:8px">${tag("asm")}${sref("explorer,streaks")} Counts are planning estimates that add up to the Campus Streaks footprint. Edit them in the workbook's Campuses sheet.</p></div>
+  </div>`;
+}
+
+let oArch = "nat";
+function vOrder(){
+  const a = ARCH[AK[oArch]], aov = A.aov*a[9], batch=Math.max(1.5,a[11]+A.batch_adj);
+  const o = perOrder(A, aov, batch, 0);
+  const scale = Math.max(80, aov*A.take/100+A.pfee+A.dfee+10);
+  const check = 33-(428-aov)*A.take/100;
+  const soloHr=A.rider/25*60, batchHr=(A.rider+A.extra*(batch-1))/(25+4*(batch-1))*60;
+  $("v-order").innerHTML = `
+  ${head("Per order","One campus order, solo vs Hostel Drop",
+   "The rider costs about the same whether the food costs ₹200 or ₹500, so small campus tickets lose money. Sharing one trip across a hostel, fewer failed orders and restaurant co-funding make them pay. Today's prices; the model adds inflation and AOV growth each year.")}
+  ${deck(`A ₹${f0(aov)} order at a ${a[1].toLowerCase()} makes Swiggy ${rs(o.c0)} solo and ${rs(o.c1)} on Hostel Drop: a ${rs(o.c1-o.c0)} swing.`)}
+  <div class="presets" role="group" aria-label="Campus type">${ARCH.map(x=>`<button type="button" data-arch="${x[0]}" aria-pressed="${x[0]===oArch}">${x[1]}</button>`).join("")}</div>
+  <div class="grid g2">
+    <div class="panel"><div class="sec-h"><h2>Today: solo order to the gate</h2><span class="num ${sgn(o.c0)}">${rs(o.c0)}</span></div><div style="margin-top:12px">${wf(o.solo,o.c0,"Contribution per order",scale)}</div></div>
+    <div class="panel hot"><div class="sec-h"><h2>Hostel Drop, ${batch} orders a trip</h2><span class="num ${sgn(o.c1)}">${rs(o.c1)}</span></div><div style="margin-top:12px">${wf(o.drop,o.c1,"Contribution per order",scale)}</div></div>
+  </div>
+  <div class="grid g3">
+    <div class="kpi"><span class="eyebrow">Rider pay per order</span><div class="v">₹${f0(A.rider)} → ₹${f1(o.rb)}</div><div class="l">Rider earns ₹${f0(soloHr)} → ₹${f0(batchHr)} an hour ${tag("asm")}</div></div>
+    <div class="kpi"><span class="eyebrow">Student pays for delivery</span><div class="v">₹${A.dfee} → ₹${A.sfee}</div><div class="l">Same ${A.disc}% offer; ${A.rfund} points paid by the restaurant</div></div>
+    <div class="kpi"><span class="eyebrow">Cross-check</span><div class="v">≈ ${rs(check)}</div><div class="l">Swiggy's ₹428 order earns about ₹33 ${tag("asm")}${sref("contrib")}. At ₹${f0(aov)}, commission falls by ${rs((428-aov)*A.take/100)} ${tag("der")}, close to our solo ${rs(o.c0)}.</div></div>
+  </div>
+  <div class="panel"><h2>Move the levers</h2>${levers("order")}</div>`;
+}
+
+function tornado(){
+  const base=run().Y[4].ebitda;
+  const rows=INPUTS.filter(r=>r[3]!==r[5]).map(r=>{const k=r[0]; const lo=run({...A,[k]:r[3]}).Y[4].ebitda-base, hi=run({...A,[k]:r[5]}).Y[4].ebitda-base; return {k,n:r[1],lo,hi,vl:r[3],vh:r[5]};})
+    .sort((a,b)=>Math.abs(b.hi-b.lo)-Math.abs(a.hi-a.lo)).slice(0,10);
+  const mx=Math.max(...rows.flatMap(r=>[Math.abs(r.lo),Math.abs(r.hi)]),1), X=v=>50+v/mx*50;
+  return `<div class="wf">${rows.map(r=>`<div class="r"><span>${r.n} <span class="note">(${unitFmt(r.k,r.vl)} to ${unitFmt(r.k,r.vh)})</span></span><div class="trk"><b style="left:50%"></b>
+   <i style="left:${X(Math.min(r.lo,0))}%;width:${Math.abs(X(r.lo)-50)}%;background:${r.lo<0?"var(--neg)":"var(--good)"};opacity:.8"></i>
+   <i style="left:${X(Math.min(r.hi,0))}%;width:${Math.abs(X(r.hi)-50)}%;background:${r.hi<0?"var(--neg)":"var(--good)"};opacity:.8"></i></div>
+   <span class="v">${r.lo>=0?"+":"−"}${f0(Math.abs(r.lo))} / ${r.hi>=0?"+":"−"}${f0(Math.abs(r.hi))}</span></div>`).join("")}</div>`;
+}
+function vPnl(){
+  const R=run(), Y=R.Y, L=Y[4];
+  const gf=(1+A.ind/100)/((1+A.gs/100)*(1+A.ga/100))-1;
+  const row=(n,f,cls="",fmt=cr)=>`<tr class="${cls}"><td>${n}</td>${Y.map(y=>{const v=f(y);return `<td class="n ${typeof v==="number"&&Math.round(v)<0?"neg":""}">${fmt(v)}</td>`}).join("")}</tr>`;
+  const scen = ["cons","base","amb"].map(s=>{const i={cons:3,base:4,amb:5}[s]; const g={}; INPUTS.forEach(r=>g[r[0]]=r[i]); const r_=run(g); return [s, r_.Y[4], r_.pay];});
+  $("v-pnl").innerHTML = `
+  ${head("Growth and P&L","Five years, FY28 to FY32, growing with the industry",
+   `Campus food demand grows at the industry rate of ${A.ind}% a year (students ${A.gs}%, order value ${A.ga}%, orders per student ${f1(gf*100)}%), while campuses go live in three waves and mature over three years. Only the change Swiggy Campus makes is counted.`)}
+  ${deck(`${cr(L.ebitda)} EBITDA impact and ${cr(L.incGov)} extra GOV in FY32; ${cr(L.cum)} over five years; paid back in ${R.pay||"after FY32"}.`)}
+  ${presets()}
+  <div class="grid g3">${scen.map(([s,y,p])=>`<div class="kpi ${s==="base"?"dark":""}"><span class="eyebrow">${{cons:"Conservative",base:"Base",amb:"Ambitious"}[s]} case, FY32</span><div class="v">${cr(y.ebitda)}</div><div class="l">${cr(y.incGov)} extra GOV · ${f0(y.live)} campuses · payback ${p||"after FY32"}</div></div>`).join("")}</div>
+  <div class="panel"><div class="tw"><table>
+   <tr><th></th>${YEARS.map(y=>`<th class="n">${y}</th>`).join("")}</tr>
+   ${row("Campuses live",y=>y.live,"",f0)}
+   ${row("Students on live campuses (lakh)",y=>y.st,"",f0)}
+   ${row("Swiggy-active students (lakh)",y=>y.actS,"",f1)}
+   ${row("Swiggy campus orders, today's way (lakh)",y=>y.base,"",f0)}
+   ${row("Extra orders (lakh)",y=>y.inc,"",f0)}
+   ${row("Campus food GOV on Swiggy",y=>y.gov)}
+   ${row("Extra GOV, all categories",y=>y.incGov,"sub")}
+   ${row("SAVE: margin gain on existing orders",y=>y.save)}
+   ${row("GROW: contribution on extra orders",y=>y.incC)}
+   ${row("EARN: Feed placements",y=>y.ads)}
+   ${row("EARN: Go Out",y=>y.gout)}
+   ${row("EARN: passes, net",y=>y.passes)}
+   ${row("EARN: night canteen and Last Bite",y=>y.canteen+y.lastbite)}
+   ${row("EARN: Instamart bundles",y=>y.im)}
+   ${row("EARN: clubs, sponsorship, forecasts",y=>y.club+y.spons+y.fcast)}
+   ${row("Campus teams and openings",y=>-(y.ops+y.setup))}
+   ${row("Tech and launch offers",y=>-(y.tech+y.actv))}
+   ${row("EBITDA impact",y=>y.ebitda,"tot")}
+   ${row("Cumulative, after the pilot",y=>y.cum,"sub")}
+  </table></div><p class="note" style="margin-top:8px">₹ Cr unless marked ${tag("der")}. Same numbers as the P&L sheet of the workbook.</p></div>
+  <div class="grid g2">
+   <div class="panel chart"><div class="sec-h"><h2>Where the EBITDA comes from</h2><span class="note">₹ Cr</span></div>
+    <div class="legend" style="margin:8px 0"><span><i style="background:var(--s1)"></i>Save</span><span><i style="background:var(--s2)"></i>Grow</span><span><i style="background:var(--s3)"></i>Earn</span><span><i style="background:var(--neg)"></i>Cost</span></div>${chartSvg(Y)}</div>
+   <div class="panel"><div class="sec-h"><h2>What moves FY32 EBITDA most</h2><span class="note">₹ Cr vs base</span></div><div style="margin-top:12px">${tornado()}</div></div>
+  </div>
+  <div class="panel"><h2>Growth levers</h2>${levers("growth")}<h2 style="margin-top:16px">Scale and cost</h2>${levers("scale")}<h2 style="margin-top:16px">Market</h2>${levers("market")}</div>`;
+}
+
+function vReval(){
+  const R=run(), Y=R.Y, L=Y[4];
+  const reach=450*(1-0.111)*0.46;
+  let stF=0, ordF=0;
+  ARCH.forEach(a=>{ stF+=a[2]*a[3]/1e5; ordF+=a[2]*a[3]*a[7]*a[8]*(a[4]/100*A.act_h/100*A.f_h+a[5]/100*A.act_p/100*A.f_p+a[6]/100*A.act_d/100*A.f_d)*A.mon/1e5; });
+  const swFood=10054*4*Math.pow(1+A.ind/100,5);
+  const gf=(1+A.ind/100)/((1+A.gs/100)*(1+A.ga/100))-1;
+  const goout31=Y[3].do_g+Y[3].sc_g;
+  const chk=(label,ours,theirs,verdict,cls,src)=>`<tr><td>${label}</td><td class="n">${ours}</td><td class="n">${theirs}</td><td>${verdict}</td><td><span class="pill ${cls}">${cls==="ok"?"Holds":"Watch"}</span>${sref(src)}</td></tr>`;
+  $("v-reval").innerHTML = `
+  ${head("Revalidation","Is the model right against the Explorer, Swiggy and the industry?",
+   "The model is built bottom-up, campus by campus. Here it is checked against the Explorer's top-down sizing, Swiggy's reported numbers, its own plans and the industry growth rate.")}
+  ${deck(`Campus food would be ${pc(L.gov/swFood)} of Swiggy's food GOV in FY32 and Swiggy Campus would add ${pc(L.ebitda/(swFood*0.05))} to food EBITDA: material, not fanciful.`)}
+  <div class="panel"><div class="tw"><table>
+   <tr><th>Check</th><th class="n">This model</th><th class="n">Benchmark</th><th>Reading</th><th></th></tr>
+   ${chk("Students on the footprint vs Explorer's reachable students (FY27, lakh)",f0(stF*A.camp_mult),f0(reach),pc(stF*A.camp_mult/reach)+" of reachable students sit on the "+f0(4800*A.camp_mult)+" footprint campuses","ok","aishe,cw,explorer")}
+   ${chk("Campus orders a year, all apps (FY27, lakh)",f0(ordF*A.camp_mult),"2,086",f1(ordF*A.camp_mult/2086*100)+"% of the Explorer's total from "+pc(stF*A.camp_mult/reach)+" of its students: footprint campuses are more residential, so they order more","ok","explorer")}
+   ${chk("Campus food GOV as share of Swiggy food GOV, FY32",cr(L.gov),cr(swFood),pc(L.gov/swFood)+"; Swiggy food GOV grown at "+A.ind+"% from ₹10,054 Cr a quarter (Q2 FY27)","ok","q2")}
+   ${chk("EBITDA impact vs food adj. EBITDA at Swiggy's 5% of GOV goal, FY32",cr(L.ebitda),cr(swFood*0.05),pc(L.ebitda/(swFood*0.05))+" uplift","ok","q2")}
+   ${chk("EBITDA impact FY31 vs Swiggy's ₹10,000 Cr FY31 goal",cr(Y[3].ebitda),"₹10,000 Cr",pc(Y[3].ebitda/10000)+" of the company goal from one student layer","ok","dineout")}
+   ${chk("Swiggy-active students on live campuses vs today's programme reach",lk(L.actS),"7 lakh",f1(L.actS/7)+"x in five years; programme reach counts sign-ups only","ok","reach7")}
+   ${chk("Campuses live FY32 vs Campus Streaks footprint",f0(L.live),"4,800+",pc(L.live/4800)+" of colleges Swiggy already runs a campus programme in","ok","streaks")}
+   ${chk("Go Out GOV added FY31 vs Dineout's FY31 goal",cr(goout31),"₹20,000 Cr",pc(goout31/20000)+": a feeder, not a bet","ok","dineout")}
+   ${chk("Orders per Hostel Drop trip","2.5 to 5 by campus","≤ 3 in city batching","Higher than Swiggy's city data because a hostel gate is one destination with a fixed slot. The pilot's first gate","hyp","batch")}
+   ${chk("Hostel orders lost to gate and cut-off","5% to 30% by campus","Not measured","Largest unknown in the Grow pillars. Survey question 1","hyp","survey")}
+  </table></div></div>
+  <div class="grid g2">
+   <div class="panel"><h2>Does the scale follow the industry?</h2><div class="tw"><table>
+    <tr><th>Growth source</th><th class="n">Rate</th><th>Evidence</th></tr>
+    <tr><td>Online food delivery GOV (used)</td><td class="n">${A.ind}%</td><td class="note">Bain-Swiggy 18% to 2030; Redseer 20-22% to FY31; Swiggy FY27 guidance 18-20%; Eternal 20%+ ${sref("bain,redseer,swg_guide,eternal")}</td></tr>
+    <tr><td>Students</td><td class="n">${A.gs}%</td><td class="note">Enrolment and GER rising ${sref("aishe")}</td></tr>
+    <tr><td>Order value</td><td class="n">${A.ga}%</td><td class="note">Redseer AOV 6-8% CAGR ${sref("redseer_aov")}</td></tr>
+    <tr><td>Orders per student (derived)</td><td class="n">${f1(gf*100)}%</td><td class="note">So that students × orders × value = industry rate</td></tr>
+    <tr class="sub"><td>Campus GOV on a fixed campus</td><td class="n">${A.ind}%</td><td class="note">Same as the industry, by construction</td></tr>
+    <tr><td>Extra GOV, FY29 to FY32</td><td class="n">${f0((Math.pow(Y[4].incGov/Y[1].incGov,1/3)-1)*100)}%</td><td class="note">Faster: rollout and maturity on top of market growth</td></tr>
+   </table></div></div>
+   <div class="panel"><h2>What changed from v1</h2><ul class="tight">
+    <li><b>Growth:</b> v1 held order rates flat; v2 grows campus demand at the industry CAGR. FY32 campus food GOV rises from ₹2,075 Cr to ${cr(L.gov)}.</li>
+    <li><b>Campus by campus:</b> v1 used national averages; v2 uses nine archetypes with their own trip sizes, gate losses and waves, adding up to the 4,800-college footprint.</li>
+    <li><b>Nine pillars, not three engines:</b> Go Out, passes, night canteen, Last Bite, Instamart bundles, clubs, sponsorship and forecasts are now separate lines.</li>
+    <li><b>Prototype prices:</b> passes ₹9 / ₹29 / ₹79 and runner ₹10 a drop now match the prototype.</li>
+    <li><b>Result:</b> FY32 EBITDA impact ₹138 Cr → ${cr(L.ebitda)}; extra GOV ₹542 Cr → ${cr(L.incGov)}.</li>
+   </ul></div>
+  </div>`;
+}
+
+function vPilot(){
+  const R=run(), Y=R.Y;
+  const gates=[["Orders per Hostel Drop trip","≥ 3","Below 3 the Save pillar is too thin"],["Contribution per campus order, test hostels","≥ ₹10","Control hostels sit below zero"],
+   ["Failed or refunded campus orders","≤ 2%","From about "+A.fail0+"%"],["Orders per active hosteller vs control","+10%","Demand pillars are real"],
+   ["Go Out bookings per 100 active students a month","≥ 5","Go Out pillar"],["Night canteen orders per campus a day","≥ 25","Campus+ services"],
+   ["Clubs registering an event","≥ 10 a campus","Clubs and Partner Network"],["Restaurants co-funding the offer","≥ 60%","Tests the "+A.rfund+"-point co-funding"],["Students using Hostel Drop again, weeks 4 to 8","≥ 50%","Habit, not a launch spike"]];
+  $("v-pilot").innerHTML = `
+  ${head("Pilot and rollout","Prove it on three campuses, then roll out in three waves",
+   "One city, three campuses, eight weeks, matched control hostels. Each pillar has its own gate. Rollout follows the archetypes: residential campuses with the gate problem first, day colleges last.")}
+  ${deck("Eight weeks on three wave-1 campuses, nine gates, one per pillar that carries money; then three waves to the 4,800-college footprint.")}
+  <div class="tl">
+   <div class="st now"><span class="when">Jan 2027</span><b>Survey and rules</b>Campus survey, one-hour gate count, hostel-office check of gate, mess and curfew times.</div>
+   <div class="st"><span class="when">Feb to Mar 2027</span><b>Pilot: 3 campuses</b>A residential institute, an outskirts campus and a private township; matched control hostels.</div>
+   <div class="st"><span class="when">FY28 · wave 1</span><b>${f0(Y[0].live)} campuses</b>National institutes, B-schools, townships, outskirts campuses.</div>
+   <div class="st"><span class="when">FY29 to FY30 · wave 2</span><b>${f0(Y[1].live)} → ${f0(Y[2].live)}</b>Medical, law and design, state university campuses.</div>
+   <div class="st"><span class="when">FY31 to FY32 · wave 3</span><b>${f0(Y[4].live)} campuses</b>Day colleges, led by Go Out, lunch slots and Last Bite.</div>
+  </div>
+  <div class="grid g2">
+   <div class="panel"><h2>Go/no-go gates after eight weeks</h2><div class="tw"><table><tr><th>Metric</th><th>Pass if</th><th>Pillar</th></tr>${gates.map(g=>`<tr><td>${g[0]}</td><td class="n">${g[1]}</td><td class="note">${g[2]}</td></tr>`).join("")}</table></div></div>
+   <div class="panel"><h2>Pilot budget, about ₹15 lakh ${tag("asm")}</h2><div class="tw"><table>
+    <tr><td>Campus setup (3 × ₹${A.setup} lakh)</td><td class="n">₹${f1(3*A.setup)} L</td></tr><tr><td>City lead and ambassadors, 2 months</td><td class="n">₹3.0 L</td></tr>
+    <tr><td>Launch offers (₹50 × 6,000 students)</td><td class="n">₹3.0 L</td></tr><tr><td>Runners and lockers</td><td class="n">₹1.5 L</td></tr>
+    <tr><td>Slot-fee and rider top-ups</td><td class="n">₹1.7 L</td></tr><tr><td>Tech hardening of the prototype</td><td class="n">₹4.0 L</td></tr>
+    <tr class="tot"><td>Total</td><td class="n">₹${f1(3*A.setup+3+3+1.5+1.7+4)} L</td></tr></table></div>
+    <p class="note" style="margin-top:8px">The prototype's three campuses (IIT ISM Dhanbad, VNIT Nagpur, IIT Delhi) are all wave-1 residential institutes.</p></div>
+  </div>`;
+}
+
+function vInputs(){
+  const TAGL=`${tag("src")} read on a public page · ${tag("der")} arithmetic on sourced figures · ${tag("asm")} planning number · ${tag("hyp")} to be measured · ${tag("dec")} our design choice`;
+  $("v-inputs").innerHTML = `
+  ${head("Assumptions","Every input, its three cases and where it comes from",TAGL)}
+  ${Object.keys(GROUPS).map(g=>`<div class="panel"><h2>${GROUPS[g]}</h2><div class="tw"><table>
+   <tr><th>Input</th><th class="n">Conservative</th><th class="n">Base</th><th class="n">Ambitious</th><th class="n">Now</th><th>Evidence</th></tr>
+   ${INPUTS.filter(r=>r[9]===g).map(r=>`<tr><td>${r[1]}</td><td class="n">${unitFmt(r[0],r[3])}</td><td class="n">${unitFmt(r[0],r[4])}</td><td class="n">${unitFmt(r[0],r[5])}</td><td class="n">${unitFmt(r[0],A[r[0]])}</td><td>${tag(r[6])}${sref(r[7])} <span class="note">${r[8]}</span></td></tr>`).join("")}
+  </table></div></div>`).join("")}
+  <div class="panel"><h2>Fixed curves</h2><p class="note">Rollout waves, share of each archetype live by year end: wave 1 ${WAVE[1].map(x=>f0(x*100)+"%").join(", ")}; wave 2 ${WAVE[2].map(x=>f0(x*100)+"%").join(", ")}; wave 3 ${WAVE[3].map(x=>f0(x*100)+"%").join(", ")}. A campus earns ${RAMP.map(x=>f0(x*100)+"%").join(", ")} of its full effect in years 1, 2 and 3+. Hostel Drop share at maturity = 75% of hostellers' orders + 35% of PG orders + 15% of day-scholar orders, capped at 85%. ${tag("asm")}</p></div>
+  <div class="panel"><h2>Sources</h2><ol class="src-list">${SKEYS.map(k=>`<li id="src-${k}">${SRC[k][1]?`<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`:SRC[k][0]}</li>`).join("")}</ol></div>`;
+}
+
+function vQa(){
+  const R=run(), Y=R.Y, L=Y[4], P=L.pil, ptot=Object.values(P).reduce((a,b)=>a+b,0);
+  const low=run({...A,batch_adj:-0.5}).Y[4].ebitda, noRf=run({...A,rfund:0}).Y[4].ebitda;
+  const noGrow=run({...A,recover:0,share:0,f_feed:0,f_pulse:0,f_pass:0,f_home:0,f_fuel:0,out_supply:0}).Y[4].ebitda;
+  const cons=(()=>{const g={}; INPUTS.forEach(r=>g[r[0]]=r[3]); return run(g).Y[4];})();
+  const Q=[
+   ["Isn't this just batching?",`No. Batching makes the small order pay, which is why it sits underneath everything. But ${pc(1-P.clock/ptot)} of what the pillars earn in FY32 comes from the other eight: clubs and partners ${cr(P.clubs)}, Feed placements ${cr(P.feed)}, Campus+ services ${cr(P.services)}, Go Out ${cr(P.goout)}.`,"Follow-up: Which pillar would you cut first? (Passes: they earn least; they stay for frequency.)"],
+   ["Why do your numbers grow so fast?",`Two things stack. Campus demand grows with the industry at ${A.ind}% a year (Bain-Swiggy 18%, Redseer 20-22%, Swiggy's own 18-20% guidance), and campuses go live in three waves and take three years to mature. On a fixed campus, GOV grows at ${A.ind}%; the extra GOV grows faster because of rollout.`,"Follow-up: What if the market slows to 15%? (Move the growth slider: FY32 EBITDA falls but stays positive.)"],
+   ["What's the downside case?",`Every lever at its conservative value: ${cr(cons.ebitda)} EBITDA impact in FY32, ${cr(cons.incGov)} extra GOV, on ${f0(cons.live)} campuses. Smaller trips alone (half an order less per trip) give ${cr(low)}.`,"Follow-up: Which single input matters most? (Hostel Drop uptake and trip size; see the sensitivity.)"],
+   ["How is this different from Toing or Student Rewards?",`Toing and Student Rewards lower the price. Swiggy Campus lowers the cost to serve and solves the gate and cut-off, which no discount does. They work together: Campus can run on Toing's low-price menus.`,"Follow-up: Would it cannibalise Toing? (No: Toing has no gate logic or hostel batching.)"],
+   ["Why would restaurants co-fund the offer?",`They get batched pickups, forecasts from polls and club events, and a way to serve outskirts campuses. If none co-fund, FY32 EBITDA is ${cr(noRf)} instead of ${cr(L.ebitda)}.`,"Follow-up: Who signs first? (Outlets within 3 km that already get campus orders.)"],
+   ["Day colleges barely use delivery. Why include them?",`They are wave 3 and earn mostly from Go Out, Last Bite and clubs, not delivery. Together the two day-college archetypes contribute ${cr(R.rows.filter(r=>r.i===4&&(r.k==="city"||r.k==="aff")).reduce((s,r)=>s+r.ebitda,0))} in FY32.`,"Follow-up: Could you stop at waves 1 and 2? (Yes; the By campus tab shows the per-campus return.)"],
+   ["Where do the extra orders come from, and are they real?",`${lk(L.rec)} recovered from gates and cut-offs, ${lk(L.fi)} from more frequent ordering, ${lk(L.si)} from students won, ${lk(L.sup)} from outskirts supply runs. Without any of them FY32 EBITDA is still ${cr(noGrow)}.`,"Follow-up: How do you know orders are lost at the gate? (Survey question 1 and a gate count.)"],
+   ["Does the model agree with your research?",`Yes. Bottom-up, the 4,800-campus footprint holds about ${pc(ARCH.reduce((s,a)=>s+a[2]*a[3],0)/1e5*A.camp_mult/(450*0.889*0.46))} of the Explorer's reachable students; campus food becomes ${pc(L.gov/(10054*4*Math.pow(1+A.ind/100,5)))} of Swiggy food GOV by FY32. See Revalidation.`,"Follow-up: Which number is weakest? (Lost-order share and trip size, both measured in the pilot.)"],
+   ["What does the pilot cost and decide?",`About ₹15 lakh, three campuses, eight weeks. Nine gates, one per money-carrying pillar; the first two are trip size (≥ 3) and contribution per campus order (≥ ₹10).`,"Follow-up: Why those three campuses? (One residential institute, one outskirts, one township: the three wave-1 archetypes that earn most.)"],
+   ["Where does MCP fit?",`Food, Instamart, Dineout and Scenes MCP handle search, cart, coupons, orders, tables and tickets. Campus rules, slots, batching, polls, passes, clubs and runners are our layer on top.`,"Follow-up: What must Swiggy change internally? (A slot-aware batching rule in dispatch.)"]
+  ];
+  $("v-qa").innerHTML = `${head("Judge Q&A","The questions we expect, with answers from the model","Answers update with the sliders.")}
+  <div class="panel qa">${Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p><p class="fu">${q[2]}</p></details>`).join("")}</div>`;
+}
+
+/* ================= wiring ================= */
+const VIEWS={answer:vAnswer,fit:vFit,pillars:vPillars,campus:vCampus,order:vOrder,pnl:vPnl,reval:vReval,pilot:vPilot,inputs:vInputs,qa:vQa};
+let current="answer", preset="base";
+function sync(){
+  document.querySelectorAll("input[data-k]").forEach(el=>{const k=el.dataset.k; el.value=A[k]; const o=$("out-"+k); if(o) o.textContent=unitFmt(k,A[k]);});
+  document.querySelectorAll(".presets button[data-p]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===preset)));
+}
+function render(){ VIEWS[current](); sync(); }
+function show(tab){
+  if(!VIEWS[tab]) tab="answer"; current=tab;
+  Object.keys(VIEWS).forEach(t=>{$("v-"+t).hidden=t!==tab;});
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===tab?"page":"false"));
+  render();
+}
+document.addEventListener("input",e=>{
+  const k=e.target.dataset&&e.target.dataset.k; if(!k) return;
+  A[k]=parseFloat(e.target.value); preset="custom";
+  const y=window.scrollY, id=e.target.id; render(); window.scrollTo(0,y); const el=$(id); if(el) el.focus({preventScroll:true});
+});
+document.addEventListener("click",e=>{
+  const p=e.target.closest(".presets button[data-p]");
+  if(p){ const v=p.dataset.p, i={cons:3,base:4,amb:5}[v]; INPUTS.forEach(r=>{A[r[0]]=r[i];}); preset=v; const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  const ab=e.target.closest("button[data-arch]");
+  if(ab){ oArch=ab.dataset.arch; const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  const t=e.target.closest(".tabs a");
+  if(t){ e.preventDefault(); history.replaceState(null,"","#"+t.dataset.tab); show(t.dataset.tab); window.scrollTo(0,0); return; }
+  const g=e.target.closest("[data-go]");
+  if(g){ e.preventDefault(); const target=g.getAttribute("href").slice(1); history.replaceState(null,"","#inputs"); show("inputs"); const el=$(target); if(el) el.scrollIntoView({block:"center"}); }
+});
+window.addEventListener("hashchange",()=>show((location.hash||"#answer").slice(1)));
+function boot(d){ if(d&&d.A){ Object.keys(d.A).forEach(k=>{ if(k in A && typeof d.A[k]==="number") A[k]=d.A[k]; }); preset=d.preset||preset; oArch=d.oArch||oArch; } show((location.hash||"#answer").slice(1)); }
+try{ window.claude?.hot?.snapshot(()=>({A:{...A},preset,oArch})); }catch(e){}
+try{ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data??{}); }catch(e){ boot({}); }
+}
+
+</script>
+</body>
+</html>
